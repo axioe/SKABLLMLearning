@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # Streamlit Community Cloud 배포용 (Python 3.12)
 # - Ollama·torch 없이 동작: LLM과 임베딩은 Gemini API (Secrets의 GEMINI_API_KEY)
 # - 로컬에서 Ollama·Gradio까지 쓰려면 requirements-local.txt 설치

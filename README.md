@@ -56,6 +56,12 @@ LLM은 고장을 직접 판단하지 않습니다. 딥러닝 판정 결과(JSON)
    ```
 4. 처음 배포는 TensorFlow 설치 때문에 몇 분 걸립니다. 첫 판정 때 정비 문서 청크 23개를 Gemini로 임베딩해 인덱스를 만듭니다.
 
+## CI/CD와 복원
+
+- `main` 푸시·PR마다 GitHub Actions(`.github/workflows/ci.yml`)가 Streamlit Cloud와 같은 조건에서 `tests/smoke_test.py`(모델 로드, F1 회귀, RAG, 프롬프트, 리포트, 앱 기동 7개 검사)를 실행합니다. 통과한 커밋을 Streamlit Cloud가 자동 재배포합니다.
+- 새 PC에서 다시 세우는 절차와 실측 결과(약 5분), 잘못된 배포를 되돌리는 방법은 [docs/CICD_복원_리허설.md](docs/CICD_복원_리허설.md)에 있습니다.
+- Windows에서는 짧은 경로(예: `C:\work\skab`)에 clone하세요. 경로가 길면 TensorFlow 설치가 실패합니다.
+
 ## 로컬 실행 (Windows, Python 3.12)
 
 ```bash
